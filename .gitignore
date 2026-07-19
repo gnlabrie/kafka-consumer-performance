@@ -1,0 +1,40 @@
+# Maven / Java
+target/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/*.log
+
+# Run output
+output/
+results/
+*.csv
+summary.json
+
+# Credentials and key material (never commit)
+*.jks
+*.p12
+*.pem
+*.key
+*.keytab
+*.krb5
+credentials/
+secrets/
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.tmp
+cp.txt

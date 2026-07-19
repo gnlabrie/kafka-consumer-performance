@@ -1,0 +1,6 @@
+# Stop when no records arrive for the configured idle period.
+kafka-consumer-test:
+  stop:
+    mode: IDLE_TIMEOUT
+    idle-timeout: 30s
+    drain-current-batch: true

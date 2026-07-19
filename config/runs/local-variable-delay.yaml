@@ -1,0 +1,37 @@
+# Runnable example: variable uniform processing delay.
+spring:
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:./config/security/plaintext.yaml
+      - optional:file:./config/scenarios/variable-delay-uniform.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-variable-delay
+    description: PLAINTEXT run with uniform variable delay (5–50 ms)
+    tags:
+      - local
+      - variable-delay
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group
+  topics:
+    topics:
+      - consumer-test-events
+  workers:
+    count: 1
+  consumer:
+    max-poll-records: 100
+    enable-auto-commit: false
+  commit:
+    mode: SYNC_BATCH
+  stop:
+    mode: DURATION
+    duration: 2m
+  statistics:
+    output-directory: results/local-variable-delay

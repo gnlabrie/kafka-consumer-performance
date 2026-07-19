@@ -1,0 +1,5 @@
+# No simulated processing delay.
+kafka-consumer-test:
+  processing:
+    mode: NONE
+    scope: PER_RECORD

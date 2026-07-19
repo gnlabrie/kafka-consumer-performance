@@ -1,0 +1,61 @@
+spring:
+  main:
+    web-application-type: none
+
+kafka-consumer-test:
+  execution-mode: RUN
+  run:
+    name: default-run
+  connection:
+    bootstrap-servers:
+      - localhost:9092
+    client-id-prefix: kct
+  group:
+    group-id: kct-default
+  topics:
+    topics:
+      - test-topic
+  workers:
+    count: 1
+  security:
+    mode: PLAINTEXT
+    endpoint-identification-algorithm: https
+    use-ticket-cache: false
+    service-name: kafka
+  subscription:
+    mode: TOPICS
+    assignment-strategy: RANGE
+  consumer:
+    max-poll-records: 500
+    max-poll-interval: 5m
+    session-timeout: 45s
+    heartbeat-interval: 3s
+    fetch-min-bytes: 1B
+    fetch-max-wait: 500ms
+    auto-offset-reset: LATEST
+    enable-auto-commit: false
+  offsets:
+    initial-position: COMMITTED
+  processing:
+    mode: NONE
+    scope: PER_RECORD
+  commit:
+    mode: NONE
+    commit-on-revoke: true
+    final-sync-commit: true
+  stop:
+    mode: DURATION
+    duration: 60s
+    drain-current-batch: true
+  statistics:
+    enabled: true
+    output-directory: output
+    queue-capacity: 100000
+    shutdown-on-overflow: true
+    capture-producer-headers: true
+  summary:
+    console-enabled: true
+    json-enabled: true
+    json-filename: summary.json
+  validation:
+    poll-interval-risk-action: WARN

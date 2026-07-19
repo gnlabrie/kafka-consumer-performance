@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Consumer Tool: Local PLAINTEXT",
+      "request": "launch",
+      "mainClass": "com.example.kafkaconsumertest.KafkaConsumerTestApplication",
+      "projectName": "kafka-consumer-test-tool",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--spring.config.additional-location=file:${workspaceFolder}/config/runs/local-plaintext.yaml"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Consumer Tool: Validate Config",
+      "request": "launch",
+      "mainClass": "com.example.kafkaconsumertest.KafkaConsumerTestApplication",
+      "projectName": "kafka-consumer-test-tool",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--spring.config.additional-location=file:${workspaceFolder}/config/runs/local-plaintext.yaml",
+        "--kafka-consumer-test.execution-mode=VALIDATE"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Consumer Tool: Attach Remote JVM",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005
+    }
+  ]
+}

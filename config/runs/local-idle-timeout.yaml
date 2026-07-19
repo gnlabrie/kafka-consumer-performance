@@ -1,0 +1,34 @@
+# Runnable example: stop after idle timeout with no new records.
+spring:
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:./config/security/plaintext.yaml
+      - optional:file:./config/scenarios/no-delay.yaml
+      - optional:file:./config/scenarios/idle-timeout.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-idle-timeout
+    description: Stop when no records arrive for 30 seconds
+    tags:
+      - local
+      - idle-timeout
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group
+  topics:
+    topics:
+      - consumer-test-events
+  workers:
+    count: 1
+  consumer:
+    enable-auto-commit: false
+  commit:
+    mode: SYNC_BATCH
+  statistics:
+    output-directory: results/local-idle-timeout

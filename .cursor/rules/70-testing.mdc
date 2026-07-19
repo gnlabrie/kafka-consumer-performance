@@ -1,0 +1,18 @@
+---
+description: Unit, integration, concurrency, and architecture testing
+globs:
+  - "src/main/java/**/*.java"
+  - "src/test/java/**/*.java"
+  - "pom.xml"
+alwaysApply: false
+---
+
+- Add tests for every behavior change.
+- Use JUnit 5, AssertJ, Awaitility, and Testcontainers Kafka.
+- Use Mockito only at external boundaries.
+- Verify consumers are never shared.
+- Test delays, commits, rebalances, stop modes, and shutdown.
+- Use temporary directories for output.
+- Use ArchUnit for package rules.
+- Run `./mvnw clean verify`.
+- Do not disable quality gates.

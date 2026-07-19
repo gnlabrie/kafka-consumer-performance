@@ -1,0 +1,22 @@
+# Profile documentation snippet (not loaded automatically).
+#
+# Spring Boot profile files live under src/main/resources/:
+#   - application-local.yaml   (PLAINTEXT localhost defaults)
+#   - application-secure.yaml  (SSL/mTLS and Kerberos-oriented defaults)
+#
+# Activate a profile in a run YAML:
+#
+#   spring:
+#     profiles:
+#       active: local
+#
+# Or on the command line:
+#
+#   --spring.profiles.active=local
+#
+# Packaged defaults remain in application.yaml. Profile files override
+# matching kafka-consumer-test.* properties for environment-specific baselines.
+
+spring:
+  profiles:
+    active: local

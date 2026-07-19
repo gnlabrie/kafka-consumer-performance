@@ -1,0 +1,11 @@
+# Mutual TLS (client certificate) over SSL.
+# Set environment variables before running — values below are fictional examples.
+kafka-consumer-test:
+  security:
+    mode: MTLS
+    truststore-path: ${TRUSTSTORE_PATH:/etc/kafka/truststore.jks}
+    truststore-password: ${TRUSTSTORE_PASSWORD:change-me-truststore}
+    keystore-path: ${KEYSTORE_PATH:/etc/kafka/keystore.jks}
+    keystore-password: ${KEYSTORE_PASSWORD:change-me-keystore}
+    key-password: ${KEY_PASSWORD:${KEYSTORE_PASSWORD:change-me-keystore}}
+    endpoint-identification-algorithm: https

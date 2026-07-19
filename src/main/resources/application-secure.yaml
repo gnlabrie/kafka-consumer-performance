@@ -1,0 +1,18 @@
+# Spring profile defaults for TLS/mTLS and Kerberos-oriented runs.
+# Activate with spring.profiles.active=secure.
+# Store paths and secrets in environment variables — never commit real credentials.
+kafka-consumer-test:
+  connection:
+    bootstrap-servers:
+      - broker.example.test:9093
+    client-id-prefix: kct-secure
+  security:
+    mode: MTLS
+    truststore-path: ${TRUSTSTORE_PATH:/etc/kafka/truststore.jks}
+    truststore-password: ${TRUSTSTORE_PASSWORD:change-me-truststore}
+    keystore-path: ${KEYSTORE_PATH:/etc/kafka/keystore.jks}
+    keystore-password: ${KEYSTORE_PASSWORD:change-me-keystore}
+    key-password: ${KEY_PASSWORD:${KEYSTORE_PASSWORD:change-me-keystore}}
+    endpoint-identification-algorithm: https
+    service-name: kafka
+    use-ticket-cache: false

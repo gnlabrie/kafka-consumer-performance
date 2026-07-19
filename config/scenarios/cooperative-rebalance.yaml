@@ -1,0 +1,6 @@
+# Cooperative sticky assignor with multiple workers (rebalance testing).
+kafka-consumer-test:
+  workers:
+    count: 3
+  subscription:
+    assignment-strategy: COOPERATIVE_STICKY

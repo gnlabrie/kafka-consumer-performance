@@ -1,0 +1,12 @@
+# SASL/GSSAPI (Kerberos) over SASL_SSL with a keytab.
+# Set environment variables before running — values below are fictional examples.
+kafka-consumer-test:
+  security:
+    mode: SASL_SSL_GSSAPI
+    truststore-path: ${TRUSTSTORE_PATH:/etc/kafka/truststore.jks}
+    truststore-password: ${TRUSTSTORE_PASSWORD:change-me-truststore}
+    keytab-path: ${KEYTAB_PATH:/etc/kafka/kct.service.keytab}
+    principal: ${KERBEROS_PRINCIPAL:kct/broker.example.test@EXAMPLE.TEST}
+    service-name: kafka
+    use-ticket-cache: false
+    endpoint-identification-algorithm: https

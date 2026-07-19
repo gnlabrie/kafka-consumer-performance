@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "vscjava.vscode-java-pack",
+    "vmware.vscode-boot-dev-pack",
+    "vscjava.vscode-maven",
+    "vscjava.vscode-java-test",
+    "redhat.vscode-yaml",
+    "eamodio.gitlens",
+    "sonarsource.sonarlint-vscode"
+  ]
+}

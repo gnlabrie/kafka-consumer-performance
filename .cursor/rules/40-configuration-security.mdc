@@ -1,0 +1,18 @@
+---
+description: YAML configuration, validation, profiles, and security
+globs:
+  - "src/main/java/**/config/**/*.java"
+  - "src/main/resources/**/*.yaml"
+  - "config/**/*.yaml"
+alwaysApply: false
+---
+
+- Use `kafka-consumer-test` as the root prefix.
+- Use external YAML run files as the main interface.
+- Use profiles only for environment defaults.
+- Use environment variables for secrets.
+- Validate before Kafka connections or file creation.
+- Include full property paths in errors.
+- Sanitize effective configuration.
+- Never expose passwords, keytabs, JAAS, ticket caches, or private keys.
+- Validate processing duration risk against max.poll.interval.ms.

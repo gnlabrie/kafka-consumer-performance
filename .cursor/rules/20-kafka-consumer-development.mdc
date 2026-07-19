@@ -1,0 +1,18 @@
+---
+description: KafkaConsumer ownership and poll-loop requirements
+globs:
+  - "src/main/java/**/kafka/**/*.java"
+  - "src/main/java/**/execution/**/*.java"
+  - "src/test/java/**/*Consumer*.java"
+alwaysApply: false
+---
+
+- Use `KafkaConsumer<byte[], byte[]>`.
+- Never share a consumer across threads.
+- Create one consumer per worker.
+- Keep polling confined to the owning worker.
+- Use `wakeup()` for shutdown.
+- Catch WakeupException only at the poll-loop boundary.
+- Do not sleep before poll.
+- Never write CSV from a worker.
+- Close each consumer from its owning worker.

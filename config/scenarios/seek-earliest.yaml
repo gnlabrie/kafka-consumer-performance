@@ -1,0 +1,5 @@
+# Reset each partition to the earliest offset once at first assignment in the run.
+# Use between repeatable test runs that share a group id and still commit offsets.
+kafka-consumer-test:
+  offsets:
+    initial-position: EARLIEST

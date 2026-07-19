@@ -1,0 +1,19 @@
+---
+description: Worker threading, coordination, shutdown, and global limits
+globs:
+  - "src/main/java/**/execution/**/*.java"
+  - "src/main/java/**/processing/**/*.java"
+  - "src/test/java/**/*Worker*.java"
+  - "src/test/java/**/*Coordinator*.java"
+alwaysApply: false
+---
+
+- Use a fixed-size ExecutorService.
+- Assign stable worker IDs and unique client IDs.
+- Use thread-safe global run controls.
+- Use atomic reservation for global record limits.
+- Use global latest-receive time for idle timeout.
+- Make processing waits interruptible.
+- Propagate fatal failures to the coordinator.
+- Make shutdown idempotent and bounded.
+- Report workers without partition assignments.

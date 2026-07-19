@@ -1,0 +1,41 @@
+# Runnable example: local PLAINTEXT, no delay, duration stop.
+spring:
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:./config/security/plaintext.yaml
+      - optional:file:./config/scenarios/no-delay.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-plaintext
+    description: PLAINTEXT localhost run with no processing delay
+    tags:
+      - local
+      - plaintext
+      - no-delay
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group
+  topics:
+    topics:
+      - consumer-test-events
+  workers:
+    count: 1
+  consumer:
+    enable-auto-commit: false
+    auto-offset-reset: LATEST
+  commit:
+    mode: SYNC_BATCH
+    commit-on-revoke: true
+    final-sync-commit: true
+  stop:
+    mode: DURATION
+    duration: 2m
+    drain-current-batch: true
+  statistics:
+    output-directory: results/local-plaintext

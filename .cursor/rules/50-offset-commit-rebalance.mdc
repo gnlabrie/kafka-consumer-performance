@@ -1,0 +1,18 @@
+---
+description: Processed offsets, commits, assignment, and rebalances
+globs:
+  - "src/main/java/**/offset/**/*.java"
+  - "src/main/java/**/rebalance/**/*.java"
+  - "src/test/java/**/*Commit*.java"
+  - "src/test/java/**/*Rebalance*.java"
+alwaysApply: false
+---
+
+- Never commit before processing completes.
+- Commit highest processed offset plus one per partition.
+- Explicit commits require auto commit disabled.
+- Record sync and async outcomes.
+- Prevent stale async state from replacing newer state.
+- Support final sync commit and commit on revoke.
+- Record assigned, revoked, and lost partitions.
+- Keep callbacks short and never write CSV from them.

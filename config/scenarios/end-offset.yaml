@@ -1,0 +1,5 @@
+# Stop after reaching end offsets captured at initial assignment.
+kafka-consumer-test:
+  stop:
+    mode: END_OFFSET
+    drain-current-batch: true

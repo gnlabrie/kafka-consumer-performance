@@ -1,0 +1,10 @@
+# Variable per-record delay — uniform distribution.
+kafka-consumer-test:
+  processing:
+    mode: VARIABLE
+    scope: PER_RECORD
+    variable:
+      distribution: UNIFORM
+      min: 5ms
+      max: 50ms
+      seed: 42

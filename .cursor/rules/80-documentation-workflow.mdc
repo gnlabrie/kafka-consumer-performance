@@ -1,0 +1,13 @@
+---
+description: Documentation and implementation workflow
+globs:
+  - "README.md"
+  - "docs/**/*.md"
+  - "src/main/java/**/*.java"
+  - "src/test/java/**/*.java"
+alwaysApply: false
+---
+
+Inspect existing code and tests, make the smallest coherent change, update tests, implement, run targeted and full verification, update documentation, and summarize changes.
+
+Use fictional hostnames, topics, groups, and principals. Never commit credentials, certificates, keytabs, or internal infrastructure names.

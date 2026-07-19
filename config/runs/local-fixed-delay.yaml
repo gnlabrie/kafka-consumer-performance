@@ -1,0 +1,37 @@
+# Runnable example: fixed per-record processing delay.
+spring:
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:./config/security/plaintext.yaml
+      - optional:file:./config/scenarios/fixed-delay.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-fixed-delay
+    description: PLAINTEXT run with 25 ms fixed delay per record
+    tags:
+      - local
+      - fixed-delay
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group
+  topics:
+    topics:
+      - consumer-test-events
+  workers:
+    count: 1
+  consumer:
+    max-poll-records: 100
+    enable-auto-commit: false
+  commit:
+    mode: SYNC_BATCH
+  stop:
+    mode: DURATION
+    duration: 2m
+  statistics:
+    output-directory: results/local-fixed-delay

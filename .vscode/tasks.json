@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Maven: Clean Verify",
+      "type": "shell",
+      "command": "${workspaceFolder}/mvnw",
+      "args": [
+        "clean",
+        "verify"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$maven"
+      ]
+    },
+    {
+      "label": "Maven: Unit Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/mvnw",
+      "args": [
+        "test"
+      ],
+      "group": "test",
+      "problemMatcher": [
+        "$maven"
+      ]
+    },
+    {
+      "label": "Consumer: Validate Local Config",
+      "type": "shell",
+      "command": "${workspaceFolder}/bin/validate-config.sh",
+      "args": [
+        "${workspaceFolder}/config/runs/local-plaintext.yaml"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Consumer: Run Local",
+      "type": "shell",
+      "command": "${workspaceFolder}/bin/kafka-consumer-test.sh",
+      "args": [
+        "${workspaceFolder}/config/runs/local-plaintext.yaml"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

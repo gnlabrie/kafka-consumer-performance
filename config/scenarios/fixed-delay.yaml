@@ -1,0 +1,6 @@
+# Fixed per-record processing delay.
+kafka-consumer-test:
+  processing:
+    mode: FIXED
+    scope: PER_RECORD
+    fixed-delay: 25ms

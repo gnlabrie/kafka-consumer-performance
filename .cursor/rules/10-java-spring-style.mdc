@@ -1,0 +1,16 @@
+---
+description: Java and Spring Boot development standards
+globs:
+  - "src/main/java/**/*.java"
+  - "src/test/java/**/*.java"
+  - "pom.xml"
+alwaysApply: false
+---
+
+- Use Java 21 and constructor injection.
+- Prefer immutable records and final classes.
+- Use typed `@ConfigurationProperties`.
+- Use Duration, DataSize, Path, and enums.
+- Do not use field injection, Lombok, or generic Helper/Manager/Utils classes.
+- Keep the application non-web.
+- Add Javadoc to public APIs and configuration properties.

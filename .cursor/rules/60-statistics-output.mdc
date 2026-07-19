@@ -1,0 +1,18 @@
+---
+description: Record, poll, commit, rebalance, and summary statistics
+globs:
+  - "src/main/java/**/statistics/**/*.java"
+  - "src/main/java/**/summary/**/*.java"
+  - "docs/output-formats.md"
+alwaysApply: false
+---
+
+- Use immutable statistics records and bounded queues.
+- Use dedicated CSV writer threads.
+- Use Apache Commons CSV and UTC ISO-8601 timestamps.
+- Use System.nanoTime for elapsed timing.
+- Use HdrHistogram for percentiles.
+- Never silently drop statistics.
+- On overflow, mark incomplete and request shutdown.
+- Reconcile global, worker, topic, and partition totals.
+- Sanitize errors and include output filenames.

@@ -1,0 +1,38 @@
+# Runnable example: cooperative sticky assignor with two workers.
+# Invoke from repo root: ./bin/kafka-consumer-test.sh ./config/runs/local-cooperative.yaml
+spring:
+  profiles:
+    active: local
+  config:
+    import:
+      - optional:file:./config/security/plaintext.yaml
+      - optional:file:./config/scenarios/no-delay.yaml
+      - optional:file:./config/scenarios/cooperative-rebalance.yaml
+      - optional:file:./config/scenarios/seek-earliest.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-cooperative
+    description: Two-worker cooperative rebalance test
+    tags:
+      - local
+      - cooperative-rebalance
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group-10k
+  topics:
+    topics:
+      - consumer-test-10k
+  consumer:
+    enable-auto-commit: false
+  commit:
+    mode: SYNC_BATCH
+    commit-on-revoke: true
+  stop:
+    mode: RECORD_COUNT
+    record-count: 10000
+  statistics:
+    output-directory: results/local-cooperative

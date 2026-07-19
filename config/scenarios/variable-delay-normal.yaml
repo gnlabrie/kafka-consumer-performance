@@ -1,0 +1,12 @@
+# Variable per-record delay — normal distribution (clamped to min/max).
+kafka-consumer-test:
+  processing:
+    mode: VARIABLE
+    scope: PER_RECORD
+    variable:
+      distribution: NORMAL
+      min: 5ms
+      max: 100ms
+      mean: 30ms
+      std-dev: 10ms
+      seed: 42

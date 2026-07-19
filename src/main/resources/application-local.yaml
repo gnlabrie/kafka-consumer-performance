@@ -1,0 +1,14 @@
+# Spring profile defaults for local development (PLAINTEXT).
+# Activate with spring.profiles.active=local or include in a run YAML.
+kafka-consumer-test:
+  connection:
+    bootstrap-servers:
+      - localhost:9092
+    client-id-prefix: kct-local
+  security:
+    mode: PLAINTEXT
+  group:
+    group-id: kct-local-group
+  topics:
+    topics:
+      - consumer-test-events

@@ -1,0 +1,14 @@
+---
+description: Project purpose, scope, architecture, and configuration strategy
+alwaysApply: true
+---
+
+# Project overview
+
+Implement a Java 21 Spring Boot Kafka consumer testing tool.
+
+Use YAML configuration as the primary interface. Use Spring profiles for environment defaults and external files for run scenarios.
+
+Do not add producer or Kafka Streams behavior unless explicitly requested.
+
+Separate consumption, processing simulation, offset management, statistics, and summaries.

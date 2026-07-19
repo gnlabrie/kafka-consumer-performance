@@ -1,0 +1,4 @@
+# PLAINTEXT broker connection (no TLS, no SASL).
+kafka-consumer-test:
+  security:
+    mode: PLAINTEXT

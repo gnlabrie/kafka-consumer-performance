@@ -1,0 +1,36 @@
+# Runnable example: mutual TLS against a fictional secure cluster.
+spring:
+  profiles:
+    active: secure
+  config:
+    import:
+      - optional:file:./config/security/mtls.yaml
+      - optional:file:./config/scenarios/no-delay.yaml
+
+kafka-consumer-test:
+  run:
+    name: local-mtls
+    description: mTLS run against local kafka-dev (port 9094)
+    tags:
+      - secure
+      - mtls
+  connection:
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    client-id-prefix: kct-demo
+  group:
+    group-id: kct-demo-group
+  topics:
+    topics:
+      - consumer-test-events
+  workers:
+    count: 1
+  consumer:
+    enable-auto-commit: false
+  commit:
+    mode: SYNC_BATCH
+  stop:
+    mode: DURATION
+    duration: 2m
+  statistics:
+    output-directory: results/local-mtls
